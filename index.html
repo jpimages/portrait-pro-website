@@ -1,0 +1,406 @@
+<meta charset="UTF-8">
+<title>Beyond Imagination Portrait Pro</title>
+<style>
+  :root {
+    --bg: #0a0908;
+    --surface: #131110;
+    --surface-2: #1b1712;
+    --border: #2c2620;
+    --text: #f4eee2;
+    --muted: #a79b87;
+    --faint: #6e6353;
+    --accent: #d8a75a;
+    --accent-deep: #a97b34;
+    --accent-text: #1a1208;
+    --shadow: rgba(0,0,0,0.55);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f2e7;
+    --surface: #ffffff;
+    --surface-2: #efe5d0;
+    --border: #ddd0b1;
+    --text: #221a10;
+    --muted: #6b5f4a;
+    --faint: #9c8d70;
+    --accent: #a06f1f;
+    --accent-deep: #7a5217;
+    --accent-text: #fbf3e1;
+    --shadow: rgba(60,45,20,0.12);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f7f2e7; --surface: #ffffff; --surface-2: #efe5d0; --border: #ddd0b1;
+      --text: #221a10; --muted: #6b5f4a; --faint: #9c8d70;
+      --accent: #a06f1f; --accent-deep: #7a5217; --accent-text: #fbf3e1;
+      --shadow: rgba(60,45,20,0.12); color-scheme: light;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  svg, img { display: block; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  ::selection { background: var(--accent); color: var(--accent-text); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  /* ---------- Nav ---------- */
+  header.site {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 52px;
+    background: color-mix(in srgb, var(--bg) 62%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  }
+  .nav-row { height: 52px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .logo-mark { width: 20px; height: 20px; }
+  .logo-word { font-size: 13.5px; font-weight: 600; letter-spacing: -0.005em; }
+  nav.links { display: flex; gap: 34px; font-size: 12.5px; }
+  nav.links a { text-decoration: none; color: var(--muted); transition: color .15s ease; }
+  nav.links a:hover { color: var(--text); }
+  .nav-cta { font-size: 12.5px; color: var(--accent); text-decoration: none; }
+  .nav-cta:hover { text-decoration: underline; }
+
+  /* ---------- Reveal utility ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.16,.84,.44,1), transform .9s cubic-bezier(.16,.84,.44,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-2 { transition-delay: .12s; }
+    .reveal-3 { transition-delay: .24s; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 150px 24px 60px; position: relative;
+  }
+  .hero-kicker {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 22px;
+  }
+  h1.hero-title {
+    font-size: clamp(46px, 8.6vw, 108px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02;
+    margin: 0 0 26px; text-wrap: balance; max-width: 18ch;
+  }
+  .hero-sub {
+    font-size: clamp(18px, 2vw, 23px); color: var(--muted); max-width: 40ch; margin: 0 0 40px; font-weight: 400;
+  }
+  .hero-actions { display: flex; gap: 22px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--accent-text); font-weight: 600; font-size: 16px;
+    padding: 13px 30px; border-radius: 100px; text-decoration: none; display: inline-block; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--accent-deep); }
+  .link-more { font-size: 16px; text-decoration: none; color: var(--text); }
+  .link-more .chev { color: var(--accent); margin-left: 2px; }
+  .link-more:hover { text-decoration: underline; }
+
+  /* Hero visual: big glow aperture, parallax on scroll */
+  .hero-visual-wrap { width: 100%; max-width: 640px; margin: 64px auto 0; }
+  .hero-visual {
+    aspect-ratio: 1/0.72; position: relative; will-change: transform, opacity;
+  }
+  .hero-visual .glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%);
+    filter: blur(2px);
+  }
+  .hero-visual .ring {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .hero-visual .ring.r1 { width: 46%; aspect-ratio: 1; }
+  .hero-visual .ring.r2 { width: 62%; aspect-ratio: 1; opacity: 0.6; }
+  .hero-visual .mark { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 15%; }
+  .hero-visual .mark svg { width: 100%; color: var(--accent); }
+
+  /* ---------- Numerals band ---------- */
+  .numerals { padding: 76px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .numerals-row { display: flex; }
+  .numerals-cell {
+    flex: 1; text-align: center; padding: 0 20px; border-left: 1px solid var(--border);
+  }
+  .numerals-cell:first-child { border-left: none; }
+  .numerals-num {
+    font-size: clamp(26px, 3.6vw, 40px); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+  .numerals-label { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+  /* ---------- Section shell ---------- */
+  .band { padding: 150px 0; text-align: center; }
+  .band.alt { background: var(--surface); }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  h2.band-title {
+    font-size: clamp(34px, 5.4vw, 62px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+    margin: 0 auto 20px; text-wrap: balance; max-width: 16ch;
+  }
+  .band-sub { font-size: clamp(17px, 1.7vw, 20px); color: var(--muted); max-width: 46ch; margin: 0 auto; }
+
+  /* ---------- Feature grid (no boxes) ---------- */
+  .feature-grid {
+    margin-top: 76px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 44px; text-align: left;
+  }
+  .feature-item svg { width: 26px; height: 26px; color: var(--accent); margin-bottom: 18px; }
+  .feature-item h3 { font-size: 19px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .feature-item p { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+  /* ---------- Moment glyph ---------- */
+  .moment-glyph {
+    width: 84px; height: 84px; margin: 56px auto 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent 75%);
+    border: 1px solid var(--border);
+  }
+  .moment-glyph svg { width: 34px; height: 34px; color: var(--accent); }
+
+  /* ---------- Spec list (advanced tools) ---------- */
+  .spec-list { margin-top: 68px; text-align: left; border-top: 1px solid var(--border); }
+  .spec-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+    padding: 22px 0; border-bottom: 1px solid var(--border);
+  }
+  .spec-name { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+  .spec-cat { font-size: 12.5px; color: var(--faint); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+  /* ---------- Pricing / Buy ---------- */
+  .buy-band { padding: 160px 0 130px; text-align: center; border-top: 1px solid var(--border); }
+  .price-amount {
+    font-size: clamp(56px, 9vw, 96px); font-weight: 700; letter-spacing: -0.03em; margin: 30px 0 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-amount .currency { font-size: 0.42em; vertical-align: 0.32em; color: var(--muted); margin-right: 4px; }
+  .price-cadence { font-size: 15px; color: var(--faint); margin-bottom: 48px; }
+  .buy-list {
+    list-style: none; padding: 0; margin: 0 auto 48px; max-width: 420px; text-align: left;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .buy-list li { display: flex; gap: 12px; font-size: 16px; color: var(--muted); }
+  .buy-list svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+  .buy-fine { margin-top: 22px; font-size: 13px; color: var(--faint); }
+
+  /* ---------- Footer ---------- */
+  footer.site { border-top: 1px solid var(--border); padding: 40px 0; color: var(--faint); font-size: 12.5px; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    nav.links { display: none; }
+    .feature-grid { grid-template-columns: 1fr; gap: 40px; }
+    .numerals-row { flex-wrap: wrap; row-gap: 32px; }
+    .numerals-cell { flex: 1 1 45%; border-left: none !important; }
+    .spec-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .band { padding: 100px 0; }
+  }
+</style>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top">
+      <svg class="logo-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="34" r="15" fill="var(--accent)"/>
+        <ellipse cx="50" cy="82" rx="28" ry="26" fill="var(--accent)"/>
+        <path d="M78 20 L82 28 L90 31 L82 34 L78 42 L74 34 L66 31 L74 28 Z" fill="var(--accent)"/>
+      </svg>
+      <span class="logo-word">Portrait Pro</span>
+    </a>
+    <nav class="links">
+      <a href="#overview">Overview</a>
+      <a href="#retouch">AI Retouch</a>
+      <a href="#advanced">Advanced</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#buy">Buy</a>
+    </nav>
+    <a class="nav-cta" href="#buy">Buy ›</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-kicker">Beyond Imagination · Portrait Pro</div>
+    <h1 class="hero-title">Portraits.<br>Perfected.<br>Privately.</h1>
+    <p class="hero-sub">Twenty AI‑assisted retouching tools on your desktop — and nothing ever leaves it.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#buy">Buy — ₹7,000</a>
+      <a class="link-more" href="#overview">Learn more <span class="chev">›</span></a>
+    </div>
+    <div class="hero-visual-wrap">
+      <div class="hero-visual" id="heroVisual">
+        <div class="glow"></div>
+        <div class="ring r2"></div>
+        <div class="ring r1"></div>
+        <div class="mark">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="34" r="15" fill="currentColor"/>
+            <ellipse cx="50" cy="82" rx="28" ry="26" fill="currentColor"/>
+            <path d="M78 20 L82 28 L90 31 L82 34 L78 42 L74 34 L66 31 L74 28 Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="numerals">
+    <div class="wrap numerals-row">
+      <div class="numerals-cell"><div class="numerals-num">20+</div><div class="numerals-label">retouching tools, one app</div></div>
+      <div class="numerals-cell"><div class="numerals-num">0</div><div class="numerals-label">photos ever uploaded</div></div>
+      <div class="numerals-cell"><div class="numerals-num">CR2 / CR3</div><div class="numerals-label">Canon RAW, opened directly</div></div>
+      <div class="numerals-cell"><div class="numerals-num">₹7,000</div><div class="numerals-label">once. no subscription</div></div>
+    </div>
+  </section>
+
+  <section id="overview" class="band">
+    <div class="wrap">
+      <div class="kicker reveal">Overview</div>
+      <h2 class="band-title reveal reveal-2">Everything your face needs.<br>Nothing it doesn't.</h2>
+      <p class="band-sub reveal reveal-3">Face landmarks are read the instant a photo opens — every tool below already knows where the skin, eyes, and hairline sit.</p>
+      <div class="feature-grid">
+        <div class="feature-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>
+          <h3>Skin &amp; Eyes</h3>
+          <p>Frequency‑aware smoothing and evening, plus targeted eye brightening — texture stays, blemishes don't.</p>
+        </div>
+        <div class="feature-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v6c0 6-3 10-8 10s-8-4-8-10V4Z"/></svg>
+          <h3>Teeth Whitening</h3>
+          <p>Calibrated to look natural, not neon — no more picking a random "whiten" slider and hoping.</p>
+        </div>
+        <div class="feature-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c-3 3-5 6-5 10a5 5 0 0 0 10 0c0-4-2-7-5-10Z"/></svg>
+          <h3>Makeup</h3>
+          <p>Lip and blush tinting with soft, realistic blend modes — a touch‑up, not a mask.</p>
+        </div>
+        <div class="feature-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-1 10-10-3-3L5 16l-1 4Z"/></svg>
+          <h3>Heal Brush</h3>
+          <p>Click away blemishes and stray marks, with a full undo history behind every stroke.</p>
+        </div>
+        <div class="feature-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2 2M17.8 17.8l2 2M2 12h3M19 12h3"/></svg>
+          <h3>Light &amp; Adjust</h3>
+          <p>Global exposure and contrast, plus a directional relight tool for shaping light across a face.</p>
+        </div>
+        <div class="feature-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 20c0-6 2-9 2-13a4 4 0 0 1 8 0c0 4 2 7 2 13"/></svg>
+          <h3>Hair &amp; Background</h3>
+          <p>AI segmentation for natural hair recoloring and one‑click background blur or replace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="retouch" class="band alt">
+    <div class="wrap" style="max-width: 640px;">
+      <div class="kicker reveal">AI Retouch</div>
+      <h2 class="band-title reveal reveal-2">One tap.<br>A balanced retouch.</h2>
+      <p class="band-sub reveal reveal-3">Skin, eyes, teeth, light, and background — blended into a single natural pass the moment your photo opens. Fine‑tune from there, or leave it exactly as it is.</p>
+      <div class="moment-glyph reveal reveal-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="advanced" class="band">
+    <div class="wrap" style="max-width: 720px;">
+      <div class="kicker reveal">Advanced</div>
+      <h2 class="band-title reveal reveal-2">Seven techniques.<br>Zero extra plugins.</h2>
+      <p class="band-sub reveal reveal-3">The kind of controls usually locked behind expensive subscriptions — modeled on real, manual beauty‑retouching practice.</p>
+      <div class="spec-list reveal reveal-3">
+        <div class="spec-row"><span class="spec-name">Dodge &amp; Burn</span><span class="spec-cat">Contour</span></div>
+        <div class="spec-row"><span class="spec-name">Portrait Volumes</span><span class="spec-cat">Contour</span></div>
+        <div class="spec-row"><span class="spec-name">Mattifier</span><span class="spec-cat">Skin</span></div>
+        <div class="spec-row"><span class="spec-name">Fabric Smoothing</span><span class="spec-cat">Wardrobe</span></div>
+        <div class="spec-row"><span class="spec-name">Face Slimming</span><span class="spec-cat">Shape</span></div>
+        <div class="spec-row"><span class="spec-name">Stray Hair Removal</span><span class="spec-cat">Hair</span></div>
+        <div class="spec-row"><span class="spec-name">Glasses Glare Removal</span><span class="spec-cat">Eyewear</span></div>
+        <div class="spec-row"><span class="spec-name">Batch Export</span><span class="spec-cat">Workflow</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap" style="max-width: 640px;">
+      <div class="kicker reveal">Canon RAW</div>
+      <h2 class="band-title reveal reveal-2">Shoot RAW.<br>Open RAW.</h2>
+      <p class="band-sub reveal reveal-3">CR2 and CR3 files open directly — no conversion, no round trip through another app first.</p>
+      <div class="moment-glyph reveal reveal-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="16" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.4"/><path d="M9 6l1-2h4l1 2"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="band">
+    <div class="wrap" style="max-width: 640px;">
+      <div class="kicker reveal">Privacy</div>
+      <h2 class="band-title reveal reveal-2">Runs entirely<br>on your PC.</h2>
+      <p class="band-sub reveal reveal-3">No servers. No accounts. No "uploading…" spinner. Every model — face detection, hair segmentation, RAW decoding — runs locally, even offline.</p>
+      <div class="moment-glyph reveal reveal-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy" class="buy-band">
+    <div class="wrap" style="max-width: 480px;">
+      <div class="kicker reveal">Buy</div>
+      <h2 class="band-title reveal reveal-2">One price.<br>Yours for good.</h2>
+      <div class="price-amount reveal reveal-3"><span class="currency">₹</span>7,000</div>
+      <div class="price-cadence reveal reveal-3">one‑time payment · lifetime use on one PC</div>
+      <ul class="buy-list reveal reveal-3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> All 9 core tools + the AI Retouch panel</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> All 7 advanced retouching techniques</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Batch processing &amp; Canon RAW support</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> No account, no subscription, no cloud</li>
+      </ul>
+      <a class="btn-primary reveal reveal-3" href="#top">Buy now — ₹7,000</a>
+      <p class="buy-fine reveal reveal-3">Windows 10/11 · one‑time install · offline activation</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-row">
+    <span>© 2026 Beyond Imagination Studios, India. All rights reserved.</span>
+    <span>Beyond Imagination Portrait Pro</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered reveals
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // Hero visual parallax: fade/scale slightly as the hero scrolls out of view
+    const heroVisual = document.getElementById('heroVisual');
+    let ticking = false;
+    function updateParallax() {
+      const rect = heroVisual.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 1.1)));
+      const scale = 1 - progress * 0.08;
+      const opacity = 1 - progress * 0.55;
+      heroVisual.style.transform = `scale(${scale})`;
+      heroVisual.style.opacity = String(Math.max(0.35, opacity));
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+    }, { passive: true });
+    updateParallax();
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
+</script>
