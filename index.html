@@ -191,6 +191,14 @@
   .buy-fine { margin-top: 22px; font-size: 13px; color: var(--faint); }
   .download-link { color: var(--accent); text-decoration: none; font-size: 13px; }
   .download-link:hover { text-decoration: underline; }
+  .email-copy { color: var(--text); font-weight: 600; user-select: all; }
+  .copy-btn {
+    margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--accent);
+    background: none; border: 1px solid var(--border); border-radius: 100px;
+    padding: 2px 10px; cursor: pointer; font-family: inherit;
+  }
+  .copy-btn:hover { border-color: var(--accent); }
+  .copy-btn.copied { color: var(--text); }
 
   /* ---------- Footer ---------- */
   footer.site { border-top: 1px solid var(--border); padding: 40px 0; color: var(--faint); font-size: 12.5px; }
@@ -373,6 +381,10 @@
       -->
       <a class="btn-primary reveal reveal-3" href="mailto:beyondimagestudios@gmail.com?subject=Portrait%20Pro%20purchase%20inquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20purchase%20Beyond%20Imagination%20Portrait%20Pro%20(%E2%82%B97%2C000%2C%20one-time).%0A%0AName%3A%0APreferred%20payment%20method%3A%0A%0AThanks!">Email to buy for ₹7,000</a>
       <p class="buy-fine reveal reveal-3">We'll reply with payment details and your license key</p>
+      <p class="buy-fine reveal reveal-3" style="margin-top: 10px;">
+        Or email us directly: <span id="buyEmailAddr" class="email-copy">beyondimagestudios@gmail.com</span>
+        <button type="button" id="buyEmailCopyBtn" class="copy-btn">Copy</button>
+      </p>
       <p class="buy-fine reveal reveal-3" style="margin-top: 18px;">
         <a class="download-link" href="https://github.com/jpimages/portrait-pro-website/releases/download/v1.0.0/BeyondImaginationPortraitPro-Setup.exe">Already purchased? Download the installer</a>
       </p>
@@ -414,5 +426,31 @@
     updateParallax();
   } else {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
+
+  // Copy-to-clipboard fallback for the purchase email address, in case
+  // mailto: links don't do anything (no default mail app configured).
+  const copyBtn = document.getElementById('buyEmailCopyBtn');
+  const emailAddr = document.getElementById('buyEmailAddr');
+  if (copyBtn && emailAddr) {
+    copyBtn.addEventListener('click', async () => {
+      const text = emailAddr.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const range = document.createRange();
+        range.selectNode(emailAddr);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+      }
+      copyBtn.textContent = 'Copied!';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy';
+        copyBtn.classList.remove('copied');
+      }, 1800);
+    });
   }
 </script>
