@@ -106,25 +106,45 @@
   .link-more .chev { color: var(--accent); margin-left: 2px; }
   .link-more:hover { text-decoration: underline; }
 
-  /* Hero visual: big glow aperture, parallax on scroll */
-  .hero-visual-wrap { width: 100%; max-width: 640px; margin: 64px auto 0; }
+  /* Hero visual: real before/after photo split, parallax on scroll */
+  .hero-visual-wrap { width: 100%; max-width: 380px; margin: 64px auto 0; }
   .hero-visual {
-    aspect-ratio: 1/0.72; position: relative; will-change: transform, opacity;
+    position: relative; will-change: transform, opacity;
+    border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+    box-shadow: 0 30px 70px -30px var(--shadow);
+    background: var(--surface);
   }
-  .hero-visual .glow {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%);
-    filter: blur(2px);
+  .hero-visual img {
+    display: block; width: 100%; height: auto;
   }
-  .hero-visual .ring {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-    border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  .hero-visual .after-layer {
+    position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
   }
-  .hero-visual .ring.r1 { width: 46%; aspect-ratio: 1; }
-  .hero-visual .ring.r2 { width: 62%; aspect-ratio: 1; opacity: 0.6; }
-  .hero-visual .mark { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 15%; }
-  .hero-visual .mark svg { width: 100%; color: var(--accent); }
+  .hero-visual .divider {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+    background: var(--accent); transform: translateX(-1px);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .hero-visual .handle {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-text);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  .hero-visual .handle svg { width: 16px; height: 16px; }
+  .hero-visual .tag {
+    position: absolute; top: 14px; font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
+    background: rgba(10,9,8,0.55); padding: 5px 11px; border-radius: 100px;
+    backdrop-filter: blur(3px);
+  }
+  .hero-visual .tag.before-tag { left: 14px; }
+  .hero-visual .tag.after-tag { right: 14px; }
+  .hero-visual-credit {
+    text-align: center; font-size: 11px; color: var(--faint); margin-top: 14px;
+  }
+  .hero-visual-credit a { color: var(--faint); }
 
   /* ---------- Numerals band ---------- */
   .numerals { padding: 76px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -246,17 +266,18 @@
     </div>
     <div class="hero-visual-wrap">
       <div class="hero-visual" id="heroVisual">
-        <div class="glow"></div>
-        <div class="ring r2"></div>
-        <div class="ring r1"></div>
-        <div class="mark">
-          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="34" r="15" fill="currentColor"/>
-            <ellipse cx="50" cy="82" rx="28" ry="26" fill="currentColor"/>
-            <path d="M78 20 L82 28 L90 31 L82 34 L78 42 L74 34 L66 31 L74 28 Z" fill="currentColor"/>
-          </svg>
+        <img src="images/hero-before.jpg" alt="Unretouched portrait photo" width="640" height="779">
+        <div class="after-layer">
+          <img src="images/hero-after.jpg" alt="The same portrait after retouching in Portrait Pro" width="640" height="779">
         </div>
+        <div class="divider"></div>
+        <div class="handle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 8 4 12l4 4M16 8l4 4-4 4"/></svg>
+        </div>
+        <span class="tag before-tag">Before</span>
+        <span class="tag after-tag">After</span>
       </div>
+      <p class="hero-visual-credit">Source photo: Vodafone × Rankin, via <a href="https://www.pexels.com/photo/14599151/">Pexels</a></p>
     </div>
   </section>
 
