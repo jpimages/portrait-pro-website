@@ -118,26 +118,36 @@
     display: block; width: 100%; height: auto;
   }
   .hero-visual .after-layer {
-    position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
+    position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos, 50%));
   }
   .hero-visual .divider {
-    position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+    position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px;
     background: var(--accent); transform: translateX(-1px);
     box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+    pointer-events: none;
   }
   .hero-visual .handle {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    position: absolute; top: 50%; left: var(--pos, 50%); transform: translate(-50%, -50%);
     width: 34px; height: 34px; border-radius: 50%;
     background: var(--accent); color: var(--accent-text);
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    pointer-events: none;
   }
+  .hero-visual .compare-range {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    margin: 0; opacity: 0; cursor: ew-resize;
+    -webkit-appearance: none; appearance: none;
+  }
+  .hero-visual .compare-range::-webkit-slider-thumb { -webkit-appearance: none; width: 100%; height: 100%; }
+  .hero-visual .compare-range::-moz-range-thumb { width: 100%; height: 100%; opacity: 0; border: none; }
+  .hero-visual .compare-range:focus-visible ~ .handle { outline: 2px solid var(--text); outline-offset: 3px; }
   .hero-visual .handle svg { width: 16px; height: 16px; }
   .hero-visual .tag {
     position: absolute; top: 14px; font-size: 10.5px; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
     background: rgba(10,9,8,0.55); padding: 5px 11px; border-radius: 100px;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px); pointer-events: none;
   }
   .hero-visual .tag.before-tag { left: 14px; }
   .hero-visual .tag.after-tag { right: 14px; }
@@ -276,8 +286,9 @@
         </div>
         <span class="tag before-tag">Before</span>
         <span class="tag after-tag">After</span>
+        <input type="range" class="compare-range" id="compareRange" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare before and after">
       </div>
-      <p class="hero-visual-credit">Source photo: Vodafone × Rankin, via <a href="https://www.pexels.com/photo/14599151/">Pexels</a></p>
+      <p class="hero-visual-credit">Source: <a href="https://www.pexels.com/photo/14599151/">Pexels</a></p>
     </div>
   </section>
 
@@ -421,6 +432,15 @@
 </footer>
 
 <script>
+  // Live before/after compare slider
+  const heroVisualEl = document.getElementById('heroVisual');
+  const compareRange = document.getElementById('compareRange');
+  if (heroVisualEl && compareRange) {
+    compareRange.addEventListener('input', () => {
+      heroVisualEl.style.setProperty('--pos', compareRange.value + '%');
+    });
+  }
+
   // Scroll-triggered reveals
   if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const io = new IntersectionObserver((entries) => {
