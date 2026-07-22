@@ -189,6 +189,8 @@
   .buy-list li { display: flex; gap: 12px; font-size: 16px; color: var(--muted); }
   .buy-list svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; margin-top: 3px; }
   .buy-fine { margin-top: 22px; font-size: 13px; color: var(--faint); }
+  .download-link { color: var(--accent); text-decoration: none; font-size: 13px; }
+  .download-link:hover { text-decoration: underline; }
 
   /* ---------- Footer ---------- */
   footer.site { border-top: 1px solid var(--border); padding: 40px 0; color: var(--faint); font-size: 12.5px; }
@@ -362,8 +364,18 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Batch processing &amp; Canon RAW support</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> No account, no subscription, no cloud</li>
       </ul>
-      <a class="btn-primary reveal reveal-3" href="https://github.com/jpimages/portrait-pro-website/releases/download/v1.0.0/BeyondImaginationPortraitPro-Setup.exe">Download the installer</a>
-      <p class="buy-fine reveal reveal-3">Windows 10/11 · one-time install · a license key is required during setup</p>
+      <!--
+        No payment gateway wired up yet -- purchases are handled manually by
+        email for now. When a Razorpay Payment Button (or similar) is ready,
+        swap the mailto href below for the Razorpay button embed and drop
+        the "already purchased" secondary link, or keep both if a manual
+        path should stay available alongside checkout.
+      -->
+      <a class="btn-primary reveal reveal-3" href="mailto:jpimages.india@gmail.com?subject=Portrait%20Pro%20purchase%20inquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20purchase%20Beyond%20Imagination%20Portrait%20Pro%20(%E2%82%B97%2C000%2C%20one-time).%0A%0AName%3A%0APreferred%20payment%20method%3A%0A%0AThanks!">Email to buy for ₹7,000</a>
+      <p class="buy-fine reveal reveal-3">We'll reply with payment details and your license key</p>
+      <p class="buy-fine reveal reveal-3" style="margin-top: 18px;">
+        <a class="download-link" href="https://github.com/jpimages/portrait-pro-website/releases/download/v1.0.0/BeyondImaginationPortraitPro-Setup.exe">Already purchased? Download the installer</a>
+      </p>
     </div>
   </section>
 </main>
